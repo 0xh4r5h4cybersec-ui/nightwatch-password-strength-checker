@@ -1,0 +1,12 @@
+# Architecture
+
+The Vite build consists of static HTML, CSS, and JavaScript. React owns the input and summary state for the current page. The password input is masked by default and restored to masked mode when cleared.
+
+- **Strength worker.** The page initializes a module worker with the zxcvbn-ts estimator, common and English dictionaries, and keyboard layouts. Typing schedules analysis after a short pause. The Analyze Password button and Enter run it immediately. Each result contains aggregate metadata and predefined library feedback. Matched tokens, raw input, and dictionary substrings stay out of the returned object. Input over 256 UTF-16 code units is rejected. The reported character count uses Unicode code points.
+- **Dataset worker.** Import validates size, UTF-8 decoding, hash format, and counts before indexing. The index stays inside the worker. A new import replaces the prior worker. Local results are tied to an analysis revision so late messages cannot overwrite results for edited input. Clearing a dataset drops its index by terminating the worker.
+- **HIBP.** The application hashes the current analyzed password in the browser on a separate, explicitly initiated action. Fetch receives the hash prefix and an abort signal. The full response is validated before displaying any successful classification. Editing input, disabling consent, and unmounting abort pending requests.
+- **Recommendations and export.** Reports are assembled from an explicit field allowlist. The browser creates a temporary Blob URL and revokes it after initiating the download. Exports include strength and breach metadata, which users should handle according to their needs.
+
+The production build uses a Content Security Policy restricting scripts, styles, and workers to same-origin assets and network connections to the HIBP API. A production host that supports custom headers can add `frame-ancestors 'none'` to prevent embedding. HIBP functionality depends on browser CORS and a secure context. Offline operation depends on serving the build from locally available static assets.
+
+The dataset worker streams the file into its in-memory index and emits progress without transferring source data back to the page. The production build emits a versioned service worker that precaches an exact allowlist of static HTML, scripts, styles, and icons. The worker leaves API requests to the browser network path.
