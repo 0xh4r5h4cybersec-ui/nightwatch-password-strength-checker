@@ -1,5 +1,7 @@
 # NightWatch – Password Security Analyzer
 
+> **[Open NightWatch ↗](https://0xh4r5h4cybersec-ui.github.io/nightwatch-password-strength-checker/)**
+
 <img src="public/favicon.svg" width="64" height="64" alt="NightWatch shield and lock">
 
 **Your password. Your privacy. Your security.**
