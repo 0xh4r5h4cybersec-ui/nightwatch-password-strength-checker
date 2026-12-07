@@ -6,7 +6,7 @@
 
 **Your password. Your privacy. Your security.**
 
-NightWatch is a browser-based password security analyzer. A password can contain uppercase letters, digits, and symbols and still be easy to guess. NightWatch estimates guessing resistance, explains patterns that contribute to the estimate, and checks breach exposure with a dataset you select.
+NightWatch checks password strength as you type. It highlights patterns that make a password easier to guess, estimates cracking time under different attack assumptions, and checks breach exposure against a source you select.
 
 ## Features
 
@@ -120,23 +120,11 @@ docs/                    Architecture, privacy, and threat model
 .github/workflows/       Continuous integration
 ```
 
-## Publish on GitHub Pages
+## Deploy your own copy
 
-1. Replace the copyright holder placeholder in [LICENSE](LICENSE) and create an empty public GitHub repository named `nightwatch-password-security-analyzer`.
-2. From the local project directory, stage, review, and publish the source.
+Fork this repository, then open **Settings → Pages** in the fork and set **Source** to **GitHub Actions**. Open **Actions → Deploy to GitHub Pages → Run workflow** and select `main`. GitHub shows the public URL in the completed run. If your fork has Actions disabled, enable them from the **Actions** tab first.
 
-   ```bash
-   git add .
-   git diff --cached --stat
-   git commit -m "Initial NightWatch release"
-   git remote add origin https://github.com/YOUR-USERNAME/nightwatch-password-security-analyzer.git
-   git push -u origin main
-   ```
-
-3. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. If the first run started before Pages was enabled, go to **Actions → Deploy to GitHub Pages → Run workflow** and select `main`.
-4. Open the deployment link in the Actions run. The default project URL is `https://YOUR-USERNAME.github.io/nightwatch-password-security-analyzer/`. Add the live URL to the repository’s **About → Website** field and share it from your portfolio.
-
-The [Pages workflow](.github/workflows/pages.yml) deploys only the built static files. It derives the canonical URL and link previews from your Pages configuration, so a custom domain configured in Pages also works. [GitHub Pages workflow guide](https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically).
+The [Pages workflow](.github/workflows/pages.yml) deploys the compiled site and uses the Pages URL to build the sitemap and link previews. [GitHub Pages workflow guide](https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically).
 
 ### Help search engines discover the site
 
